@@ -1,5 +1,3 @@
-// main.js – the only file that connects api.js and ui.js.
-// It owns the data (state) and decides when to redraw.
 
 import { fetchTasks } from "./api.js";
 import {
@@ -18,7 +16,7 @@ import {
 
 let tasks = [];
 let currentFilter = "all";
-let nextId = 1000; // ids for tasks created by the user
+let nextId = 1000; 
 
 function visibleTasks() {
   if (currentFilter === "active") return tasks.filter((t) => !t.completed);
@@ -26,7 +24,6 @@ function visibleTasks() {
   return tasks;
 }
 
-// Change the data first, then call render() again.
 function render() {
   const done = tasks.filter((t) => t.completed).length;
   renderTasks(visibleTasks(), tasks.length, currentFilter);
@@ -40,7 +37,7 @@ async function loadTasks() {
     tasks = await fetchTasks();
     render();
   } catch (error) {
-    console.error(error); // technical detail stays in the Console
+    console.error(error); 
     tasks = [];
     renderCount(0, 0);
     showError();

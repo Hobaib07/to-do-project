@@ -1,5 +1,3 @@
-// api.js – talks to the API. Nothing else.
-// No document, no DOM. It only fetches data and returns clean objects.
 
 const API_URL = "https://jsonplaceholder.typicode.com/todos?_limit=10";
 

@@ -1,5 +1,3 @@
-// ui.js – builds and updates the HTML. Nothing else.
-// No fetch. It receives data and callbacks from main.js.
 
 const listEl = document.getElementById("task-list");
 const statusEl = document.getElementById("status");
@@ -11,7 +9,6 @@ const inputEl = document.getElementById("task-input");
 const messageEl = document.getElementById("form-message");
 const filterButtons = document.querySelectorAll(".filter");
 
-/* ---------- page states ---------- */
 
 function showStatus(text, type) {
   statusEl.textContent = text;
@@ -40,8 +37,6 @@ export function showError() {
   retryBtn.hidden = false;
 }
 
-/* ---------- list ---------- */
-
 function buildItem(task) {
   const li = document.createElement("li");
   li.className = "task" + (task.completed ? " is-done" : "");
@@ -57,7 +52,7 @@ function buildItem(task) {
 
   const title = document.createElement("span");
   title.className = "task-title";
-  title.textContent = task.title; // textContent keeps user text safe
+  title.textContent = task.title; 
 
   label.append(checkbox, title);
 
@@ -71,7 +66,6 @@ function buildItem(task) {
   return li;
 }
 
-// Redraws the whole list from the data it is given.
 export function renderTasks(tasks, totalCount, filter) {
   listEl.replaceChildren();
 
@@ -104,7 +98,6 @@ export function setActiveFilter(filter) {
   });
 }
 
-/* ---------- form ---------- */
 
 export function showFormMessage(text) {
   messageEl.textContent = text;
@@ -124,7 +117,6 @@ export function resetForm() {
   inputEl.focus();
 }
 
-/* ---------- event wiring (callbacks come from main.js) ---------- */
 
 export function bindForm(onSubmit) {
   formEl.addEventListener("submit", (event) => {
@@ -135,7 +127,6 @@ export function bindForm(onSubmit) {
 }
 
 export function bindList(onToggle, onDelete) {
-  // One listener on the <ul> handles every task (event delegation).
   listEl.addEventListener("click", (event) => {
     const item = event.target.closest(".task");
     if (!item) return;
