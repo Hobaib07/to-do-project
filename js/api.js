@@ -1,19 +1,21 @@
-
-const API_URL = "https://jsonplaceholder.typicode.com/todos?_limit=10";
+const API_URL = "https://dummyjson.com/todos?limit=8";
 
 export async function fetchTasks() {
-  const response = await fetch(API_URL); //json format e ane
+  const response = await fetch(API_URL);
 
   if (!response.ok) {
-    throw new Error("Server answered with status " + response.status);
+    throw new Error("Failed to fetch tasks");
   }
 
-  const data = await response.json(); //json() er maddome json format k readable kore 
+  const data = await response.json();
 
-  // Keep only the fields the app needs: { id, title, completed }
-  return data.map((item) => ({
+  if (!Array.isArray(data.todos)) {
+    throw new Error("Invalid data format");
+  }
+
+  return data.todos.map((item) => ({
     id: item.id,
-    title: item.title,
-    completed: item.completed,
+    title: String(item.todo ?? "").trim(),
+    completed: Boolean(item.completed),
   }));
 }

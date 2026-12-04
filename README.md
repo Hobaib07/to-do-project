@@ -2,7 +2,7 @@
 
 **What it does:** loads 10 tasks from the API, shows them on the page, and lets you add, complete, delete and filter tasks. A water gauge fills up as you finish tasks. Changes live in memory only; a refresh reloads from the API.
 
-**API used:** `https://jsonplaceholder.typicode.com/todos?_limit=10`
+- **Public API used:** DummyJSON (`https://dummyjson.com/todos?limit=8`), which requires no API key.
 
 **Files:**
 - `js/api.js` – fetches the tasks and returns clean `{ id, title, completed }` objects. It never touches `document`.
