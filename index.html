@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tidewatch – To-do list</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <h1>Tidewatch</h1>
+      <p class="tagline">Finish tasks and watch the water level rise.</p>
+    </header>
+
+    <section class="gauge" aria-label="Progress">
+      <p id="count" class="count" aria-live="polite">0 of 0 completed</p>
+      <div class="gauge-track" role="presentation">
+        <div id="gauge-fill" class="gauge-fill"></div>
+      </div>
+    </section>
+
+    <form id="task-form" class="task-form" novalidate>
+      <label for="task-input" class="visually-hidden">New task</label>
+      <input id="task-input" type="text" maxlength="80" placeholder="What needs doing?" autocomplete="off">
+      <button type="submit" class="btn btn-primary">Add task</button>
+    </form>
+    <p id="form-message" class="form-message" role="alert" hidden></p>
+
+    <nav class="filters" aria-label="Filter tasks">
+      <button type="button" class="filter is-active" data-filter="all">All</button>
+      <button type="button" class="filter" data-filter="active">To do</button>
+      <button type="button" class="filter" data-filter="done">Done</button>
+    </nav>
+
+    <p id="status" class="status" hidden></p>
+    <button id="retry-btn" type="button" class="btn btn-secondary" hidden>Try again</button>
+
+    <ul id="task-list" class="task-list"></ul>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
